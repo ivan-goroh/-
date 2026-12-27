@@ -15,5 +15,47 @@ function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hi
 document.getElementById('openOrder').addEventListener('click',openModal);
 modal.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',closeModal));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-form.addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form).entries());const orders=read('meatOrders',[]);orders.unshift({...data,id:Date.now(),createdAt:new Date().toISOString(),status:'Новая'});localStorage.setItem('meatOrders',JSON.stringify(orders));form.hidden=true;success.hidden=false;});
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+
+  const data = Object.fromEntries(new FormData(form).entries());
+
+  try {
+    await fetch(
+      'https://script.google.com/macros/s/AKfycbzo93LqtZXEfn3Js2g1dzzvHqq4_DOgBNBJp4l5-w2UYOxd7zFlzgFQrSfY1nONi9Qmzw/exec',
+      {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify({
+          name: data.name,
+          phone: data.phone,
+          max: data.max || '',
+          order: data.order
+        })
+      }
+    );
+
+    const orders = read('meatOrders', []);
+    orders.unshift({
+      ...data,
+      id: Date.now(),
+      createdAt: new Date().toISOString(),
+      status: 'Новая'
+    });
+
+    localStorage.setItem('meatOrders', JSON.stringify(orders));
+
+    form.hidden = true;
+    success.hidden = false;
+
+  } catch (error) {
+    alert('Ошибка отправки заявки');
+    console.error(error);
+  }
+});
+
 modal.querySelectorAll('.success-message [data-close]').forEach(el=>el.addEventListener('click',()=>{closeModal();form.reset();form.hidden=false;success.hidden=true;}));
