@@ -1,48 +1,96 @@
+```html
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171819"><meta name="description" content="Каталог мясной продукции. Оставьте заявку — мы свяжемся с вами.">
-  <title> Копчёности от Гороха - вкуснятина </title><link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171819">
+  <meta name="description" content="Копчёности от Гороха. Оставьте заявку — мы свяжемся с вами.">
+  <title>Копчёности от Гороха</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="На главную"><span class="brand-mark">М</span><span>Копчёности от Гороха</span></a>
+    <a class="brand" href="#top" aria-label="На главную">
+      <span class="brand-mark">Г</span>
+      <span>Копчёности от Гороха</span>
+    </a>
     <span class="fresh"><i></i> Свежая продукция</span>
   </header>
+
   <main id="top">
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">МЯСО ОТ НАШЕЙ СЕМЬИ</p>
-        <h1>Свежие<br>продукты</h1>
+        <p class="eyebrow">КОПЧЁНОСТИ ОТ НАШЕЙ СЕМЬИ</p>
+        <h1>Копчёности<br>от Гороха</h1>
         <p class="hero-sub">Заказ без лишних вопросов</p>
         <button class="primary-btn" id="openOrder">Оставить заявку <span>→</span></button>
       </div>
-      <div class="hero-photo" role="img" aria-label="Свежая мясная продукция"></div>
+      <div class="hero-photo" role="img" aria-label="Мясная продукция"></div>
     </section>
 
     <section class="catalog" id="catalog">
-      <div class="section-heading"><div><p class="eyebrow">ВЫБИРАЙТЕ, ЧТО НРАВИТСЯ</p><h2>Наш каталог</h2></div><span class="catalog-note">Ассортимент обновляется</span></div>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ВЫБИРАЙТЕ, ЧТО НРАВИТСЯ</p>
+          <h2>Наш каталог</h2>
+        </div>
+        <span class="catalog-note">Ассортимент обновляется</span>
+      </div>
       <div class="product-grid" id="productGrid"></div>
     </section>
   </main>
-  <footer><a class="brand" href="#top"><span class="brand-mark">М</span><span>Копчёности от Гороха</span></a><span>Свежие продукты. Заказ напрямую.</span></footer>
+
+  <footer>
+    <a class="brand" href="#top">
+      <span class="brand-mark">Г</span>
+      <span>Копчёности от Гороха</span>
+    </a>
+    <span>Вкусные копчёности. Заказ напрямую.</span>
+  </footer>
 
   <div class="modal" id="orderModal" aria-hidden="true">
     <div class="modal-backdrop" data-close></div>
     <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="close-btn" type="button" aria-label="Закрыть" data-close>×</button>
-      <p class="eyebrow">МЫ С ВАМИ СВЯЖЕМСЯ</p><h2 id="modalTitle">Оставить заявку</h2>
+      <p class="eyebrow">МЫ С ВАМИ СВЯЖЕМСЯ</p>
+      <h2 id="modalTitle">Оставить заявку</h2>
+
       <form id="orderForm">
-        <label><span>Ваше имя</span><input name="name" autocomplete="name" placeholder="Как к вам обращаться" required maxlength="80"></label>
-        <label><span>Телефон</span><input name="phone" type="tel" autocomplete="tel" placeholder="Номер для связи" required maxlength="30"></label>
-        <label><span>Telegram <small>необязательно</small></span><input name="telegram" placeholder="@username" maxlength="60"></label>
-        <label><span>Что хотите заказать?</span><textarea name="order" placeholder="Напишите, что вам нужно и в каком количестве..." required rows="4" maxlength="1500"></textarea></label>
+        <label>
+          <span>Ваше имя</span>
+          <input name="name" autocomplete="name" placeholder="Как к вам обращаться" required maxlength="80">
+        </label>
+
+        <label>
+          <span>Телефон</span>
+          <input name="phone" type="tel" autocomplete="tel" placeholder="Номер для связи" required maxlength="30">
+        </label>
+
+        <label>
+          <span>MAX <small>необязательно</small></span>
+          <input name="max" placeholder="Контакт в MAX" maxlength="60">
+        </label>
+
+        <label>
+          <span>Что хотите заказать?</span>
+          <textarea name="order" placeholder="Напишите, что вам нужно и в каком количестве..." required rows="4" maxlength="1500"></textarea>
+        </label>
+
         <button class="primary-btn submit-btn" type="submit">Отправить заявку <span>→</span></button>
         <p class="form-note">Отправляя заявку, вы соглашаетесь на связь по указанным контактам.</p>
       </form>
-      <div class="success-message" id="successMessage" hidden><div class="success-icon">✓</div><h3>Заявка отправлена</h3><p>Спасибо! Мы свяжемся с вами.</p><button class="primary-btn" type="button" data-close>Отлично</button></div>
+
+      <div class="success-message" id="successMessage" hidden>
+        <div class="success-icon">✓</div>
+        <h3>Заявка отправлена</h3>
+        <p>Спасибо! Мы свяжемся с вами.</p>
+        <button class="primary-btn" type="button" data-close>Отлично</button>
+      </div>
     </section>
   </div>
+
   <script src="app.js"></script>
-</body></html>
+</body>
+</html>
+```
